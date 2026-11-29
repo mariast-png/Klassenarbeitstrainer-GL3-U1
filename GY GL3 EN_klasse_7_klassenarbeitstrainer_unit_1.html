@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Englisch Klasse 7 – Klassenarbeitstrainer (Unit 1)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Strikte Verwendung lokaler System-Schriftarten (keine Google Fonts) */
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+            background-color: #f4f7f9;
+            color: #1e293b;
+        }
+
+        /* 3D Flip-Animation für Vokabel-Karteikarten */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
+        /* Sanfte Übergänge für Tabs & Akkordeons */
+        .fade-in {
+            animation: fadeIn 0.25s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header / Kopfbereich -->
+    <header class="bg-gradient-to-r from-emerald-700 via-teal-700 to-sky-800 text-white shadow-md">
+        <div class="max-w-6xl mx-auto px-4 py-5 sm:py-6">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 bg-white/15 px-3 py-1 rounded-full text-xs font-semibold tracking-wide uppercase mb-2">
+                        <span>Englisch Klasse 7</span>
+                        <span>•</span>
+                        <span>Unit 1: The weekend workshop</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Klassenarbeitstrainer &amp; Lern-App</h1>
+                    <p class="text-emerald-100 text-sm sm:text-base mt-1">
+                        Present Perfect vs. Simple Past • Relative Clauses (G3) • Modals (G1) • Vokabeln (St. 1 &amp; 2)
+                    </p>
+                </div>
+                <div class="flex items-center gap-3 bg-white/10 backdrop-blur-sm px-4 py-2.5 rounded-xl border border-white/20 self-start md:self-auto">
+                    <div class="text-right">
+                        <div class="text-xs text-emerald-100">Lernfortschritt</div>
+                        <div id="global-stats" class="font-bold text-sm sm:text-base">0 Aufgaben gelöst</div>
+                    </div>
+                    <div class="w-10 h-10 rounded-full bg-emerald-500/30 flex items-center justify-center text-xl">
+                        🎯
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hauptnavigation (4 Tabs) -->
+        <nav class="bg-slate-900/25 border-t border-white/10">
+            <div class="max-w-6xl mx-auto px-2 sm:px-4">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-1.5 py-2" role="tablist">
+                    <button onclick="switchTab('grammar-guide')" id="tab-grammar-guide"
+                        class="nav-btn active-nav flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-teal-900 shadow-sm">
+                        <span>📖</span>
+                        <span>1. Grammatik-Spickzettel</span>
+                    </button>
+                    <button onclick="switchTab('vocab-trainer')" id="tab-vocab-trainer"
+                        class="nav-btn flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-white hover:bg-white/15">
+                        <span>🗂️</span>
+                        <span>2. Vokabeln (St. 1 &amp; 2)</span>
+                    </button>
+                    <button onclick="switchTab('grammar-practice')" id="tab-grammar-practice"
+                        class="nav-btn flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-white hover:bg-white/15">
+                        <span>⚡</span>
+                        <span>3. Grammatik-Training</span>
+                    </button>
+                    <button onclick="switchTab('mock-exam')" id="tab-mock-exam"
+                        class="nav-btn flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-white hover:bg-white/15">
+                        <span>📝</span>
+                        <span>4. Probeklassenarbeit</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hauptinhalt -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- ===================================================================== -->
+        <!-- BEREICH 1: GRAMMATIK-SPICKZETTEL & ERKLÄRUNG                          -->
+        <!-- ===================================================================== -->
+        <section id="section-grammar-guide" class="tab-section fade-in space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4 mb-5">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md">Hauptthema G2</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-800 mt-1">Present Perfect vs. Simple Past</h2>
+                    </div>
+                    <span class="text-sm text-slate-500">Buch S. 169 • Wichtigstes Thema der Arbeit</span>
+                </div>
+
+                <!-- Direkter Vergleich in zwei Karten -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-6">
+                    <!-- Simple Past Box -->
+                    <div class="rounded-xl border-2 border-sky-200 bg-sky-50/60 p-5">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-lg font-bold text-sky-900">1. Simple Past (Abgeschlossen)</h3>
+                            <span class="text-xs font-bold bg-sky-200 text-sky-900 px-2.5 py-1 rounded-full">VORBEI</span>
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed mb-3">
+                            Du benutzt das <strong>Simple Past</strong>, wenn eine Handlung oder ein Ereignis in der Vergangenheit <strong>abgeschlossen</strong> wurde und vorbei ist. Oft wird gesagt, <strong>wann</strong> etwas passiert ist.
+                        </p>
+                        <div class="bg-white rounded-lg p-3 border border-sky-100 text-sm mb-3">
+                            <div class="font-semibold text-sky-800 mb-1">Bildung:</div>
+                            <ul class="list-disc list-inside text-slate-700 space-y-1">
+                                <li>Regelmäßig: Infinitiv + <strong>-ed</strong> (<em>moved, started, presented</em>)</li>
+                                <li>Unregelmäßig: <strong>2. Verbform</strong> (<em>went, took, had, was/were</em>)</li>
+                                <li>Verneinung/Frage: <strong>didn't / Did</strong> + Infinitiv</li>
+                            </ul>
+                        </div>
+                        <div class="bg-sky-100/80 rounded-lg p-3 text-xs sm:text-sm text-sky-950">
+                            <strong>Signalwörter:</strong><br>
+                            <span class="inline-block bg-white px-2 py-0.5 rounded mt-1 mr-1 font-mono text-sky-800">yesterday</span>
+                            <span class="inline-block bg-white px-2 py-0.5 rounded mt-1 mr-1 font-mono text-sky-800">a month ago</span>
+                            <span class="inline-block bg-white px-2 py-0.5 rounded mt-1 mr-1 font-mono text-sky-800">last week / year</span>
+                            <span class="inline-block bg-white px-2 py-0.5 rounded mt-1 mr-1 font-mono text-sky-800">in December / in 2022</span>
+                            <span class="inline-block bg-white px-2 py-0.5 rounded mt-1 font-mono text-sky-800">when ... (Nebensatz)</span>
+                        </div>
+                        <div class="mt-3 text-sm space-y-1 text-slate-700">
+                            <p>• I <strong>presented</strong> my project idea <u>yesterday</u>.</p>
+                            <p>• Her mums <strong>moved</strong> to London <u>when she was a baby</u>.</p>
+                        </div>
+                    </div>
+
+                    <!-- Present Perfect Box -->
+                    <div class="rounded-xl border-2 border-emerald-200 bg-emerald-50/60 p-5">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-lg font-bold text-emerald-900">2. Present Perfect (Bezug zu JETZT)</h3>
+                            <span class="text-xs font-bold bg-emerald-200 text-emerald-900 px-2.5 py-1 rounded-full">NOCH SPÜRBAR</span>
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed mb-3">
+                            Du benutzt das <strong>Present Perfect</strong>, wenn etwas in der Vergangenheit begonnen hat oder passiert ist, aber <strong>jetzt in der Gegenwart noch spürbar</strong> oder wichtig ist (Ergebnis!). Wann genau es war, ist unwichtig.
+                        </p>
+                        <div class="bg-white rounded-lg p-3 border border-emerald-100 text-sm mb-3">
+                            <div class="font-semibold text-emerald-800 mb-1">Bildung:</div>
+                            <ul class="list-disc list-inside text-slate-700 space-y-1">
+                                <li><strong>have / has</strong> + <strong>Past Participle (3. Verbform / -ed)</strong></li>
+                                <li>Kurzformen: <em>I've, she's, they've, haven't, hasn't</em></li>
+                                <li>Beispiele: <em>have had, has called, have never been</em></li>
+                            </ul>
+                        </div>
+                        <div class="bg-emerald-100/80 rounded-lg p-3 text-xs sm:text-sm text-emerald-950">
+                            <strong>Signalwörter:</strong><br>
+                            <span class="inline-block bg-white px-2 py-0.5 rounded mt-1 mr-1 font-mono text-emerald-800">already</span>
+                            <span class="inline-block bg-white px-2 py-0.5 rounded mt-1 mr-1 font-mono text-emerald-800">never / ever</span>
+                            <span class="inline-block bg-white px-2 py-0.5 rounded mt-1 mr-1 font-mono text-emerald-800">just</span>
+                            <span class="inline-block bg-white px-2 py-0.5 rounded mt-1 mr-1 font-mono text-emerald-800">(not) yet</span>
+                            <span class="inline-block bg-white px-2 py-0.5 rounded mt-1 mr-1 font-mono text-emerald-800">recently</span>
+                            <span class="inline-block bg-white px-2 py-0.5 rounded mt-1 font-mono text-emerald-800">since + Zeitpunkt</span>
+                        </div>
+                        <div class="mt-3 text-sm space-y-1 text-slate-700">
+                            <p>• Beca <strong>has just called</strong> her mum. <em>(→ Sie spricht jetzt mit ihr.)</em></p>
+                            <p>• They<strong>'ve never been</strong> to a workshop. <em>(→ Bis heute nicht.)</em></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interaktiver Zeitstrahl (wie im Buch S. 169) -->
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 mb-6">
+                    <h4 class="font-bold text-slate-800 mb-3 flex items-center gap-2">
+                        <span>⏳</span>
+                        <span>Zeitstrahl-Visualisierung (Klicke auf die Beispiele!)</span>
+                    </h4>
+                    <div class="grid grid-cols-3 gap-1 text-center text-xs sm:text-sm font-bold mb-3">
+                        <div class="bg-sky-200 text-sky-900 py-2 rounded-l-lg">PAST (Vergangenheit)</div>
+                        <div class="bg-emerald-200 text-emerald-900 py-2">PRESENT (Gegenwart)</div>
+                        <div class="bg-slate-200 text-slate-700 py-2 rounded-r-lg">FUTURE (Zukunft) ➔</div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="showTimelineTip('past')" class="text-left p-3.5 rounded-xl bg-white border-2 border-sky-300 hover:bg-sky-50 transition">
+                            <div class="text-xs font-bold text-sky-700 uppercase">Punkt in der Vergangenheit (Simple Past)</div>
+                            <div class="font-medium text-slate-800 mt-1">"Her mums <span class="underline decoration-sky-500 font-bold">moved</span> to North Kensington when she was a baby."</div>
+                        </button>
+                        <button onclick="showTimelineTip('perfect')" class="text-left p-3.5 rounded-xl bg-white border-2 border-emerald-300 hover:bg-emerald-50 transition">
+                            <div class="text-xs font-bold text-emerald-700 uppercase">Brücke von Past bis Present (Present Perfect)</div>
+                            <div class="font-medium text-slate-800 mt-1">"Lauren <span class="underline decoration-emerald-500 font-bold">has never lived</span> in a big house."</div>
+                        </button>
+                    </div>
+                    <div id="timeline-explanation" class="mt-3 text-sm text-slate-700 bg-white p-3 rounded-lg border border-slate-200 hidden"></div>
+                </div>
+
+                <!-- Achtung Typischer Fehler (Ausrufezeichen-Box aus dem Buch) -->
+                <div class="bg-amber-50 border-l-4 border-amber-500 rounded-r-xl p-4 sm:p-5">
+                    <div class="flex items-start gap-3">
+                        <span class="text-2xl">⚠️</span>
+                        <div>
+                            <h4 class="font-bold text-amber-900 text-base">Achtung: Typische Deutsch-Englisch-Falle!</h4>
+                            <p class="text-sm text-amber-950 mt-1 leading-relaxed">
+                                Im Deutschen benutzen wir oft das Perfekt (<em>"Ich <u>habe</u> letztes Wochenende an einem Workshop <u>teilgenommen</u>"</em>), auch wenn etwas komplett vorbei ist. Im Englischen darfst du hier <strong>NICHT</strong> das Present Perfect nehmen!
+                            </p>
+                            <div class="mt-2.5 grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
+                                <div class="bg-rose-100/80 text-rose-900 px-3 py-2 rounded-lg font-medium">
+                                    ❌ Falsch: I <del>have taken</del> part last weekend.
+                                </div>
+                                <div class="bg-emerald-100 text-emerald-900 px-3 py-2 rounded-lg font-medium">
+                                    ✅ Richtig: I <strong>took</strong> part in a workshop last weekend.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================================================================= -->
+            <!-- NEUES THEMA G3: DEFINING RELATIVE CLAUSES (BUCH S. 170–171)       -->
+            <!-- ================================================================= -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4 mb-5">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-md">Grammatik G3</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-800 mt-1">Defining relative clauses (Notwendige Relativsätze)</h2>
+                    </div>
+                    <span class="text-sm text-slate-500">Buch S. 170–171</span>
+                </div>
+
+                <p class="text-sm sm:text-base text-slate-700 mb-5 leading-relaxed">
+                    <strong>Notwendige Relativsätze</strong> beschreiben ein Nomen (das <strong>Bezugswort</strong>) näher. Ohne diese Information wäre der Hauptsatz nicht eindeutig oder unverständlich.
+                    <span class="inline-block mt-1 font-semibold text-rose-700 bg-rose-50 px-2 py-0.5 rounded">⚠️ Wichtig: Im Englischen setzt du bei notwendigen Relativsätzen KEINE Kommas!</span>
+                </p>
+
+                <!-- a) Relativpronomen Karten -->
+                <h3 class="font-bold text-slate-800 text-base mb-3">a) Relative clauses with a relative pronoun</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mb-6">
+                    <div class="rounded-xl border-2 border-indigo-200 bg-indigo-50/60 p-4">
+                        <div class="text-lg font-extrabold text-indigo-900">who</div>
+                        <div class="text-xs font-bold uppercase text-indigo-700 mb-2">für Personen</div>
+                        <p class="text-xs sm:text-sm text-slate-700">
+                            "Jess is the project manager <strong>who</strong> is leading the workshop."
+                        </p>
+                    </div>
+                    <div class="rounded-xl border-2 border-sky-200 bg-sky-50/60 p-4">
+                        <div class="text-lg font-extrabold text-sky-900">which</div>
+                        <div class="text-xs font-bold uppercase text-sky-700 mb-2">für Sachen / Tiere</div>
+                        <p class="text-xs sm:text-sm text-slate-700">
+                            "My presentation is about my project <strong>which</strong> will make my neighbourhood more colourful."
+                        </p>
+                    </div>
+                    <div class="rounded-xl border-2 border-teal-200 bg-teal-50/60 p-4">
+                        <div class="text-lg font-extrabold text-teal-900">that</div>
+                        <div class="text-xs font-bold uppercase text-teal-700 mb-2">für Personen ODER Sachen</div>
+                        <p class="text-xs sm:text-sm text-slate-700">
+                            "There are a lot of project ideas <strong>that</strong> will make a change."
+                        </p>
+                    </div>
+                    <div class="rounded-xl border-2 border-amber-200 bg-amber-50/60 p-4">
+                        <div class="text-lg font-extrabold text-amber-900">whose</div>
+                        <div class="text-xs font-bold uppercase text-amber-700 mb-2">Besitz (dessen / deren)</div>
+                        <p class="text-xs sm:text-sm text-slate-700">
+                            "Ollie is the participant <strong>whose</strong> workshop idea was the most successful."
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Präpositionen im Relativsatz -->
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5 mb-6">
+                    <h4 class="font-bold text-slate-800 text-sm sm:text-base mb-2 flex items-center gap-2">
+                        <span>📍</span>
+                        <span>Präpositionen im Relativsatz (about, with, to ...)</span>
+                    </h4>
+                    <p class="text-xs sm:text-sm text-slate-700 mb-3">
+                        Im notwendigen Relativsatz steht die Präposition meistens <strong>am Ende (hinter dem Verb)</strong>. Bei <strong>who</strong> und <strong>that</strong> <u>muss</u> sie hinter dem Verb stehen; bei <strong>which</strong> kann sie formell auch davor stehen:
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+                        <div class="bg-white p-3 rounded-lg border border-slate-200">
+                            <div class="font-semibold text-slate-800">The participants are listening to the ideas ...</div>
+                            <ul class="mt-1.5 space-y-1 text-slate-700">
+                                <li>• <strong>that / which</strong> Ollie is telling them <strong class="text-indigo-700">about</strong>.</li>
+                                <li>• <strong class="text-indigo-700">about which</strong> Ollie is telling them. <em>(nur bei which!)</em></li>
+                            </ul>
+                        </div>
+                        <div class="bg-white p-3 rounded-lg border border-slate-200">
+                            <div class="font-semibold text-slate-800">Everyone wants to meet the other participants ...</div>
+                            <ul class="mt-1.5 space-y-1 text-slate-700">
+                                <li>• <strong>who / that</strong> they're going to work <strong class="text-indigo-700">with</strong>.</li>
+                                <li class="text-rose-700">❌ <em><del>with who</del> / <del>with that</del> ist falsch!</em></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- b) Contact clauses -->
+                <h3 class="font-bold text-slate-800 text-base mb-3">b) Contact clauses (Relativsätze OHNE Relativpronomen)</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="rounded-xl border-2 border-rose-200 bg-rose-50/50 p-4">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="font-bold text-rose-900">🚫 NICHT weglassen (Subjekt)</span>
+                            <span class="text-xs font-bold bg-rose-200 text-rose-900 px-2 py-0.5 rounded">Pflicht!</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-700 mb-2">
+                            Wenn <strong>who / which / that</strong> selbst das <strong>Subjekt</strong> im Relativsatz ist (direkt danach folgt meist ein Verb), darfst du es <strong>nie weglassen</strong>:
+                        </p>
+                        <div class="bg-white p-2.5 rounded-lg border border-rose-100 text-xs sm:text-sm text-slate-800">
+                            Jess is the project manager <strong class="text-rose-700 underline">who/that</strong> <em>is leading</em> the workshop.
+                        </div>
+                    </div>
+
+                    <div class="rounded-xl border-2 border-emerald-200 bg-emerald-50/50 p-4">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="font-bold text-emerald-900">✅ Weglassen erlaubt! (Objekt)</span>
+                            <span class="text-xs font-bold bg-emerald-200 text-emerald-900 px-2 py-0.5 rounded">Contact clause</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-700 mb-2">
+                            Wenn <strong>who / which / that</strong> das <strong>Objekt</strong> ist, kannst du es weglassen. Du erkennst das sofort am <strong>neuen Subjekt</strong> direkt nach dem Pronomen:
+                        </p>
+                        <div class="bg-white p-2.5 rounded-lg border border-emerald-100 text-xs sm:text-sm text-slate-800">
+                            In our chat you'll meet some people <span class="text-slate-400">(who/that)</span> <strong class="text-emerald-700 underline">you</strong> can ask for advice.<br>
+                            Ollie gave an update <span class="text-slate-400">(which/that)</span> <strong class="text-emerald-700 underline">they</strong> were all happy about.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nebenthema G1: Modals and their substitute forms -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4 mb-5">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-2.5 py-1 rounded-md">Grammatik G1</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-800 mt-1">Modals and their substitute forms (Ersatzformen)</h2>
+                    </div>
+                    <span class="text-sm text-slate-500">Buch S. 168</span>
+                </div>
+
+                <p class="text-sm sm:text-base text-slate-700 mb-5 leading-relaxed">
+                    Die Modalverben <strong>can, can't, may, must, mustn't</strong> und <strong>needn't</strong> kannst du <strong>nur im Simple Present</strong> benutzen. Für alle anderen Zeitformen (z. B. im <strong>Simple Past</strong> oder nach <em>why / doesn't understand</em>) brauchst du ihre <strong>Ersatzformen (substitute forms)</strong>:
+                </p>
+
+                <!-- Übersichtstabelle wie im Buch -->
+                <div class="overflow-x-auto rounded-xl border border-slate-200 mb-6">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-teal-700 text-white">
+                                <th class="p-3.5 font-semibold">Bedeutung</th>
+                                <th class="p-3.5 font-semibold">Modalverb (Simple Present)</th>
+                                <th class="p-3.5 font-semibold">Ersatzform Simple Present</th>
+                                <th class="p-3.5 font-semibold">Ersatzform Simple Past</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 bg-white">
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3.5 font-semibold text-slate-800">1. Erlaubnis / Verbot<br><span class="text-xs font-normal text-teal-700">be allowed to</span></td>
+                                <td class="p-3.5"><strong>can / may</strong> (dürfen)<br><strong>can't / mustn't</strong> (nicht dürfen)</td>
+                                <td class="p-3.5">am / is / are <strong>allowed to</strong><br>am not / isn't / aren't <strong>allowed to</strong></td>
+                                <td class="p-3.5">was / were <strong>allowed to</strong><br>wasn't / weren't <strong>allowed to</strong></td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3.5 font-semibold text-slate-800">2. (Un-)Fähigkeit<br><span class="text-xs font-normal text-teal-700">be able to</span></td>
+                                <td class="p-3.5"><strong>can</strong> (können)<br><strong>can't</strong> (nicht können)</td>
+                                <td class="p-3.5">am / is / are <strong>able to</strong><br>am not / isn't / aren't <strong>able to</strong></td>
+                                <td class="p-3.5">was / were <strong>able to</strong><br>wasn't / weren't <strong>able to</strong></td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3.5 font-semibold text-slate-800">3. Notwendigkeit<br><span class="text-xs font-normal text-teal-700">have to</span></td>
+                                <td class="p-3.5"><strong>must</strong> (müssen)</td>
+                                <td class="p-3.5"><strong>have to / has to</strong></td>
+                                <td class="p-3.5"><strong>had to</strong></td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3.5 font-semibold text-slate-800">4. Keine Notwendigkeit<br><span class="text-xs font-normal text-teal-700">not have to</span></td>
+                                <td class="p-3.5"><strong>needn't</strong> (nicht brauchen / nicht müssen)</td>
+                                <td class="p-3.5"><strong>don't have to / doesn't have to</strong></td>
+                                <td class="p-3.5"><strong>didn't have to</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Aufklappbare Beispielsätze aus dem Buch -->
+                <div class="space-y-2.5">
+                    <h4 class="font-bold text-slate-800 text-sm uppercase tracking-wider">Beispiele aus dem Buch (zum Aufklappen):</h4>
+                    
+                    <details class="group bg-slate-50 border border-slate-200 rounded-xl p-3.5 cursor-pointer">
+                        <summary class="font-semibold text-slate-800 flex items-center justify-between">
+                            <span>📌 Beispiele zu: be allowed to (Erlaubnis / Verbot)</span>
+                            <span class="text-teal-700 text-xs group-open:rotate-180 transition-transform">▼</span>
+                        </summary>
+                        <div class="mt-3 pt-3 border-t border-slate-200 text-sm text-slate-700 space-y-1.5">
+                            <p>• <em>Present:</em> Everyone <strong>is allowed to</strong> choose their own project.</p>
+                            <p>• <em>Present (verneint):</em> I don't understand why we <strong>aren't allowed to</strong> choose groups.</p>
+                            <p>• <em>Past:</em> At the workshop, we <strong>weren't allowed to</strong> go out at night.</p>
+                            <p>• <em>Past (Frage):</em> <strong>Were</strong> you <strong>allowed to</strong> work with other groups?</p>
+                        </div>
+                    </details>
+
+                    <details class="group bg-slate-50 border border-slate-200 rounded-xl p-3.5 cursor-pointer">
+                        <summary class="font-semibold text-slate-800 flex items-center justify-between">
+                            <span>📌 Beispiele zu: be able to (Fähigkeit / Unfähigkeit)</span>
+                            <span class="text-teal-700 text-xs group-open:rotate-180 transition-transform">▼</span>
+                        </summary>
+                        <div class="mt-3 pt-3 border-t border-slate-200 text-sm text-slate-700 space-y-1.5">
+                            <p>• <em>Present:</em> Rishi and Lauren <strong>are able to</strong> go home at night, but they want to stay.</p>
+                            <p>• <em>Present (verneint):</em> One group <strong>isn't able to</strong> stay polite; they argue all the time.</p>
+                            <p>• <em>Past:</em> Ollie's group <strong>wasn't able to</strong> choose a group leader.</p>
+                        </div>
+                    </details>
+
+                    <details class="group bg-slate-50 border border-slate-200 rounded-xl p-3.5 cursor-pointer">
+                        <summary class="font-semibold text-slate-800 flex items-center justify-between">
+                            <span>📌 Beispiele zu: have to / didn't have to (Notwendigkeit)</span>
+                            <span class="text-teal-700 text-xs group-open:rotate-180 transition-transform">▼</span>
+                        </summary>
+                        <div class="mt-3 pt-3 border-t border-slate-200 text-sm text-slate-700 space-y-1.5">
+                            <p>• <em>Present:</em> The groups <strong>have to</strong> present their projects. / Rishi <strong>has to</strong> be at the workshop.</p>
+                            <p>• <em>Past:</em> At last year's workshop, Jess <strong>had to</strong> stop a group from arguing.</p>
+                            <p>• <em>Keine Notwendigkeit (Present):</em> Jess <strong>doesn't have to</strong> help the groups.</p>
+                            <p>• <em>Keine Notwendigkeit (Past):</em> We <strong>didn't have to</strong> be in bed before 9:30 p.m.</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+
+            <!-- Sofort-Check im Spickzettel -->
+            <div class="bg-gradient-to-br from-teal-50 to-sky-50 border border-teal-200 rounded-2xl p-5 sm:p-6">
+                <h3 class="text-lg font-bold text-slate-800 mb-1">⚡ Mini-Verständnis-Check (G1, G2 &amp; G3)</h3>
+                <p class="text-sm text-slate-600 mb-4">Teste kurz, ob du alle drei Grammatik-Themen verstanden hast:</p>
+                <div id="quick-check-container" class="space-y-4"></div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- BEREICH 3: GRAMMATIK-TRAINING (3 SCHWIERIGKEITSSTUFEN + THEMENFILTER) -->
+        <!-- ===================================================================== -->
+        <section id="section-grammar-practice" class="tab-section hidden fade-in space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-800">Grammatik-Training (36 Aufgaben)</h2>
+                        <p class="text-sm text-slate-600">Present Perfect vs. Simple Past (G2) • Defining Relative Clauses (G3) • Modals &amp; Substitutes (G1)</p>
+                    </div>
+
+                    <!-- Schwierigkeitsstufen-Auswahl -->
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="setGrammarLevel(1)" id="lvl-btn-1"
+                            class="lvl-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow-sm transition">
+                            ⭐ Stufe 1: Basis
+                        </button>
+                        <button onclick="setGrammarLevel(2)" id="lvl-btn-2"
+                            class="lvl-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                            ⭐⭐ Stufe 2: Mittel
+                        </button>
+                        <button onclick="setGrammarLevel(3)" id="lvl-btn-3"
+                            class="lvl-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                            ⭐⭐⭐ Stufe 3: Profi
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Themen-Filter -->
+                <div class="flex flex-wrap items-center gap-2 mt-4 pt-4 border-t border-slate-100">
+                    <span class="text-xs font-bold uppercase text-slate-500 mr-1">Thema:</span>
+                    <button onclick="setGrammarTopicFilter('all')" id="gtopic-all"
+                        class="gtopic-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-700 text-white transition">
+                        Alle Themen (12)
+                    </button>
+                    <button onclick="setGrammarTopicFilter('tenses')" id="gtopic-tenses"
+                        class="gtopic-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                        Present Perfect vs. Simple Past
+                    </button>
+                    <button onclick="setGrammarTopicFilter('relatives')" id="gtopic-relatives"
+                        class="gtopic-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                        Relative Clauses (G3)
+                    </button>
+                    <button onclick="setGrammarTopicFilter('modals')" id="gtopic-modals"
+                        class="gtopic-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                        Modals &amp; Substitutes (G1)
+                    </button>
+                </div>
+
+                <div id="level-description" class="mt-4 bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-sm text-slate-700">
+                    <strong>Stufe 1 (Basis):</strong> Erkenne Signalwörter und wähle die richtige Zeitform (Simple Past oder Present Perfect), passende Relativpronomen (who/which/whose) sowie einfache Ersatzformen.
+                </div>
+            </div>
+
+            <!-- MODUS A: KARTEIKARTEN -->
+            <div id="vocab-flashcards-view" class="space-y-4">
+                <div class="max-w-xl mx-auto">
+                    <div class="flex items-center justify-between text-xs sm:text-sm text-slate-500 mb-2 px-1">
+                        <span id="card-counter" class="font-semibold">Karte 1 von 53</span>
+                        <span id="card-station-badge" class="bg-emerald-100 text-emerald-800 font-bold px-2.5 py-0.5 rounded-full">Station 1</span>
+                    </div>
+
+                    <!-- Flip Card -->
+                    <div onclick="flipCard()" class="perspective-1000 cursor-pointer select-none h-72 sm:h-80 w-full">
+                        <div id="flashcard-inner" class="relative w-full h-full transform-style-3d">
+                            <!-- Vorderseite -->
+                            <div class="absolute inset-0 backface-hidden bg-white border-2 border-slate-200 rounded-2xl shadow-md p-6 flex flex-col items-center justify-center text-center">
+                                <span class="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-3">Klicken zum Umdrehen</span>
+                                <div id="card-front-text" class="text-2xl sm:text-3xl font-bold text-slate-800 px-2">comfort zone</div>
+                                <div id="card-front-hint" class="text-xs text-slate-500 mt-3 italic"></div>
+                            </div>
+
+                            <!-- Rückseite -->
+                            <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-teal-700 to-sky-800 text-white rounded-2xl shadow-md p-6 flex flex-col items-center justify-center text-center">
+                                <span class="text-xs uppercase tracking-wider text-teal-200 font-semibold mb-2">Bedeutung &amp; Beispiel</span>
+                                <div id="card-back-text" class="text-xl sm:text-2xl font-bold mb-3">Komfortzone</div>
+                                <div id="card-example-box" class="bg-white/15 rounded-xl p-3 text-xs sm:text-sm text-teal-50 max-w-md">
+                                    "Why is it so hard to leave my comfort zone?"
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Steuerung unter der Karte -->
+                    <div class="flex items-center justify-between gap-2 mt-4">
+                        <button onclick="prevCard()" class="flex-1 py-3 px-4 rounded-xl bg-white border border-slate-300 font-semibold text-slate-700 hover:bg-slate-50 active:scale-95 transition">
+                            ← Zurück
+                        </button>
+                        <button onclick="shuffleCards()" class="py-3 px-4 rounded-xl bg-amber-100 text-amber-900 font-semibold hover:bg-amber-200 active:scale-95 transition" title="Karten mischen">
+                            🔀 Mischen
+                        </button>
+                        <button onclick="nextCard()" class="flex-1 py-3 px-4 rounded-xl bg-teal-700 text-white font-semibold hover:bg-teal-800 active:scale-95 transition">
+                            Weiter →
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODUS B: INTERAKTIVER VOKABEL-TEST -->
+            <div id="vocab-quiz-view" class="hidden space-y-5">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                        <div>
+                            <h3 class="font-bold text-lg text-slate-800">Interaktiver Vokabel-Test (10 Aufgaben)</h3>
+                            <p class="text-xs sm:text-sm text-slate-500">Mischung aus Übersetzungen und Lückensätzen aus dem Buch</p>
+                        </div>
+                        <button onclick="generateVocabQuiz()" class="px-4 py-2 rounded-xl bg-teal-700 text-white text-sm font-semibold hover:bg-teal-800 transition">
+                            🔄 Neue 10 Fragen generieren
+                        </button>
+                    </div>
+
+                    <div id="vocab-quiz-list" class="space-y-4"></div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+                        <button onclick="checkVocabQuiz()" class="px-6 py-3 rounded-xl bg-emerald-600 text-white font-bold hover:bg-emerald-700 shadow-sm transition">
+                            ✅ Vokabel-Test auswerten
+                        </button>
+                        <div id="vocab-quiz-score" class="font-bold text-base text-slate-800"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- BEREICH 3: GRAMMATIK-TRAINING (3 SCHWIERIGKEITSSTUFEN)                -->
+        <!-- ===================================================================== -->
+        <section id="section-grammar-practice" class="tab-section hidden fade-in space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-800">Grammatik-Training</h2>
+                        <p class="text-sm text-slate-600">Schwerpunkt: Present Perfect vs. Simple Past (75%) + Modals &amp; Substitutes (25%)</p>
+                    </div>
+
+                    <!-- Schwierigkeitsstufen-Auswahl -->
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="setGrammarLevel(1)" id="lvl-btn-1"
+                            class="lvl-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow-sm transition">
+                            ⭐ Stufe 1: Basis
+                        </button>
+                        <button onclick="setGrammarLevel(2)" id="lvl-btn-2"
+                            class="lvl-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                            ⭐⭐ Stufe 2: Mittel
+                        </button>
+                        <button onclick="setGrammarLevel(3)" id="lvl-btn-3"
+                            class="lvl-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                            ⭐⭐⭐ Stufe 3: Profi
+                        </button>
+                    </div>
+                </div>
+
+                <div id="level-description" class="mt-4 bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-sm text-slate-700">
+                    <strong>Stufe 1 (Basis):</strong> Erkenne Signalwörter und entscheide dich sicher zwischen Simple Past und Present Perfect.
+                </div>
+            </div>
+
+            <!-- Aufgaben-Container -->
+            <div id="grammar-tasks-container" class="space-y-4"></div>
+
+            <!-- Gesamtauswertung für die aktuelle Stufe -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex gap-3">
+                    <button onclick="checkAllGrammarTasks()" class="px-5 py-2.5 rounded-xl bg-teal-700 text-white font-bold text-sm hover:bg-teal-800 transition">
+                        Alle Aufgaben dieser Stufe prüfen
+                    </button>
+                    <button onclick="resetGrammarLevel()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-semibold text-sm hover:bg-slate-200 transition">
+                        Zurücksetzen
+                    </button>
+                </div>
+                <div id="grammar-level-summary" class="font-bold text-sm sm:text-base text-slate-800"></div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- BEREICH 4: PROBEKLASSENARBEIT MIT NOTE                                -->
+        <!-- ===================================================================== -->
+        <section id="section-mock-exam" class="tab-section hidden fade-in space-y-6">
+            <!-- Klassenarbeits-Kopf -->
+            <div class="bg-white rounded-2xl shadow-sm border-2 border-teal-600/30 p-5 sm:p-7">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-200 pb-4">
+                    <div>
+                        <span class="inline-block bg-teal-100 text-teal-900 text-xs font-bold px-2.5 py-1 rounded-md uppercase tracking-wide mb-1">
+                            Simulierte Klassenarbeit • Klasse 7
+                        </span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Class Test: Unit 1 – The weekend workshop</h2>
+                        <p class="text-sm text-slate-600 mt-1">Bearbeite alle 5 Teile (A bis E) und klicke unten auf „Klassenarbeit abgeben &amp; Note berechnen“.</p>
+                    </div>
+                    <div class="bg-slate-100 px-4 py-3 rounded-xl text-center shrink-0">
+                        <div class="text-xs font-semibold text-slate-500 uppercase">Gesamtpunktzahl</div>
+                        <div class="text-2xl font-extrabold text-teal-800">48 Punkte</div>
+                    </div>
+                </div>
+
+                <!-- Notenschlüssel Vorschau -->
+                <div class="mt-4 flex flex-wrap items-center gap-2 text-xs text-slate-600">
+                    <span class="font-bold text-slate-700">Notenschlüssel:</span>
+                    <span class="bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">Note 1: ≥ 92% (44.5–48 P.)</span>
+                    <span class="bg-teal-50 border border-teal-200 px-2 py-0.5 rounded">Note 2: ≥ 81% (39–44 P.)</span>
+                    <span class="bg-sky-50 border border-sky-200 px-2 py-0.5 rounded">Note 3: ≥ 67% (32.5–38.5 P.)</span>
+                    <span class="bg-amber-50 border border-amber-200 px-2 py-0.5 rounded">Note 4: ≥ 50% (24–32 P.)</span>
+                    <span class="bg-orange-50 border border-orange-200 px-2 py-0.5 rounded">Note 5: ≥ 30% (14.5–23.5 P.)</span>
+                    <span class="bg-rose-50 border border-rose-200 px-2 py-0.5 rounded">Note 6: &lt; 30%</span>
+                </div>
+            </div>
+
+            <!-- Ergebnis-Banner (wird nach Abgabe eingeblendet) -->
+            <div id="exam-result-banner" class="hidden bg-white rounded-2xl shadow-lg border-2 border-emerald-500 p-6 sm:p-8 fade-in">
+                <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div class="space-y-2 text-center md:text-left">
+                        <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">Auswertung deiner Probeklassenarbeit</div>
+                        <h3 id="exam-feedback-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900">Super Leistung!</h3>
+                        <p id="exam-feedback-text" class="text-sm sm:text-base text-slate-700 max-w-xl"></p>
+                        <div class="pt-2">
+                            <button onclick="resetMockExam()" class="px-5 py-2.5 rounded-xl bg-slate-800 text-white text-sm font-semibold hover:bg-slate-900 transition">
+                                🔄 Klassenarbeit komplett neu starten
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Noten-Kachel -->
+                    <div class="flex items-center gap-4 bg-slate-50 border border-slate-200 p-5 rounded-2xl shrink-0">
+                        <div class="text-center pr-4 border-r border-slate-200">
+                            <div class="text-xs font-bold text-slate-500 uppercase">Punkte</div>
+                            <div id="exam-points-display" class="text-2xl font-extrabold text-slate-800 mt-1">0 / 48</div>
+                            <div id="exam-percent-display" class="text-sm font-semibold text-teal-700">0%</div>
+                        </div>
+                        <div class="text-center pl-2">
+                            <div class="text-xs font-bold text-slate-500 uppercase">Schulnote</div>
+                            <div id="exam-grade-display" class="text-5xl font-black text-emerald-600 mt-0.5">1</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Aufgaben der Probeklassenarbeit (Teil A bis D) -->
+            <div id="mock-exam-container" class="space-y-6"></div>
+
+            <!-- Abgabe-Button -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 text-center">
+                <button onclick="gradeMockExam()" id="btn-submit-exam"
+                    class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-700 text-white font-extrabold text-base sm:text-lg shadow-md hover:from-emerald-700 hover:to-teal-800 active:scale-98 transition">
+                    🎓 Klassenarbeit abgeben &amp; Note berechnen
+                </button>
+                <p class="text-xs text-slate-500 mt-2">Tipp: Achte auf Groß-/Kleinschreibung am Satzanfang und korrekte Kurzformen (z. B. didn't, haven't).</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
+        Englisch Klasse 7 • Interaktive Prüfungsvorbereitung zu Unit 1 (The weekend workshop)
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT LOGIK & DATEN                                              -->
+    <!-- ===================================================================== -->
+    <script>
+        // =========================================================================
+        // 2. GRAMMATIK-TRAINING AUFGABEN (3 STUFEN JE 12 AUFGABEN: G2, G3 & G1)
+        // =========================================================================
+        const GRAMMAR_LEVELS = {
+            1: {
+                description: "<strong>Stufe 1 (Basis):</strong> Erkenne Signalwörter bei Present Perfect vs. Simple Past, wähle zwischen <em>who / which / whose</em> und nutze einfache Ersatzformen.",
+                tasks: [
+                    // --- G2: Present Perfect vs. Simple Past (6 Aufgaben) ---
+                    {
+                        id: "g1_1", category: "tenses", type: "mc", topic: "Present Perfect vs. Simple Past",
+                        prompt: "I _______ my project idea to the group yesterday.",
+                        options: ["presented", "have presented", "present"],
+                        answer: "presented",
+                        explanation: "Das Signalwort 'yesterday' zeigt einen abgeschlossenen Zeitpunkt in der Vergangenheit an ➔ Simple Past (presented)."
+                    },
+                    {
+                        id: "g1_2", category: "tenses", type: "mc", topic: "Present Perfect vs. Simple Past",
+                        prompt: "Beca _______ her mum. She's talking to her right now.",
+                        options: ["just called", "has just called", "was calling"],
+                        answer: "has just called",
+                        explanation: "'just' ist ein Signalwort für das Present Perfect, und das Ergebnis ist jetzt spürbar ('She's talking to her right now')."
+                    },
+                    {
+                        id: "g1_3", category: "tenses", type: "mc", topic: "Present Perfect vs. Simple Past",
+                        prompt: "They _______ to a weekend workshop before.",
+                        options: ["were never", "have never been", "never went"],
+                        answer: "have never been",
+                        explanation: "'never' (bis heute noch nie) verlangt das Present Perfect: have never been."
+                    },
+                    {
+                        id: "g1_4", category: "tenses", type: "fill", topic: "Present Perfect vs. Simple Past",
+                        prompt: "Ollie ____________ (start) his film club in December.",
+                        answers: ["started"],
+                        explanation: "'in December' ist ein fester Zeitpunkt in der Vergangenheit ➔ Simple Past (started)."
+                    },
+                    {
+                        id: "g1_5", category: "tenses", type: "fill", topic: "Present Perfect vs. Simple Past",
+                        prompt: "We ____________ (move) to a new neighbourhood last year.",
+                        answers: ["moved"],
+                        explanation: "'last year' ist ein klassisches Signalwort für das Simple Past ➔ moved."
+                    },
+                    {
+                        id: "g1_6", category: "tenses", type: "fill", topic: "Present Perfect vs. Simple Past",
+                        prompt: "Look! I ____________ (already / finish) my poster for the session!",
+                        answers: ["have already finished", "'ve already finished"],
+                        explanation: "'already' + das sichtbare Ergebnis jetzt ('Look!') ➔ Present Perfect: have already finished."
+                    },
+                    // --- G3: Defining Relative Clauses (4 Aufgaben) ---
+                    {
+                        id: "g1_rel1", category: "relatives", type: "mc", topic: "Relative Clauses (G3)",
+                        prompt: "Jess is the project manager _______ is leading the workshop.",
+                        options: ["who", "which", "whose"],
+                        answer: "who",
+                        explanation: "Das Bezugswort 'the project manager' ist eine Person ➔ who (oder that)."
+                    },
+                    {
+                        id: "g1_rel2", category: "relatives", type: "mc", topic: "Relative Clauses (G3)",
+                        prompt: "My presentation is about a project _______ will make our street more colourful.",
+                        options: ["who", "which", "whose"],
+                        answer: "which",
+                        explanation: "Das Bezugswort 'a project' ist eine Sache ➔ which (oder that)."
+                    },
+                    {
+                        id: "g1_rel3", category: "relatives", type: "mc", topic: "Relative Clauses (G3)",
+                        prompt: "Ollie is the participant _______ workshop idea was the most successful.",
+                        options: ["who", "which", "whose"],
+                        answer: "whose",
+                        explanation: "'whose' (dessen/deren) drückt Besitz oder Zugehörigkeit aus ('dessen Workshop-Idee')."
+                    },
+                    {
+                        id: "g1_rel4", category: "relatives", type: "fill", topic: "Relative Clauses (G3)",
+                        prompt: "Ergänze das passende Relativpronomen (who / which / whose): A carer is a person ____________ helps people with special needs.",
+                        answers: ["who", "that"],
+                        explanation: "'a person' ist eine Person ➔ who (oder that)."
+                    },
+                    // --- G1: Modals & Substitutes (2 Aufgaben) ---
+                    {
+                        id: "g1_7", category: "modals", type: "mc", topic: "Modals & Substitutes (G1)",
+                        prompt: "Ersetze 'must' im Simple Past: Yesterday, Jess _______ stop a group from arguing.",
+                        options: ["musted", "had to", "was allowed to"],
+                        answer: "had to",
+                        explanation: "'must' hat keine eigene Vergangenheitsform. Die Ersatzform im Simple Past lautet 'had to'."
+                    },
+                    {
+                        id: "g1_8", category: "modals", type: "mc", topic: "Modals & Substitutes (G1)",
+                        prompt: "Ersetze 'mustn't' im Simple Past: At the workshop, we _______ go out at night.",
+                        options: ["weren't allowed to", "didn't have to", "wasn't able to"],
+                        answer: "weren't allowed to",
+                        explanation: "Verbot ('nicht dürfen') im Simple Past mit 'we' ➔ weren't allowed to."
+                    }
+                ]
+            },
+            2: {
+                description: "<strong>Stufe 2 (Mittel – Klassenarbeits-Niveau):</strong> Entscheide bei <em>Contact clauses</em> (weglassen ja/nein?), setze Präpositionen richtig und meistere unregelmäßige Verben.",
+                tasks: [
+                    // --- G2: Present Perfect vs. Simple Past (6 Aufgaben) ---
+                    {
+                        id: "g2_1", category: "tenses", type: "fill", topic: "Present Perfect vs. Simple Past",
+                        prompt: "Her mums ____________ (move) to North Kensington when she was a baby.",
+                        answers: ["moved"],
+                        explanation: "Im Nebensatz mit 'when' ('when she was a baby') steht das Simple Past (moved)."
+                    },
+                    {
+                        id: "g2_2", category: "tenses", type: "fill", topic: "Present Perfect vs. Simple Past",
+                        prompt: "Rishi ____________ (not / switch off) his phone yet – look, it's still ringing!",
+                        answers: ["hasn't switched off", "has not switched off"],
+                        explanation: "Signalwort '(not) yet' + Auswirkung in der Gegenwart ('it's still ringing') ➔ Present Perfect: hasn't switched off."
+                    },
+                    {
+                        id: "g2_3", category: "tenses", type: "fill", topic: "Present Perfect vs. Simple Past",
+                        prompt: "I ____________ (take part) in a great workshop last weekend.",
+                        answers: ["took part"],
+                        explanation: "Achtung Deutsch-Falle! 'last weekend' ist vorbei ➔ Simple Past (took part), nicht 'have taken part'."
+                    },
+                    {
+                        id: "g2_4", category: "tenses", type: "fill", topic: "Present Perfect vs. Simple Past",
+                        prompt: "Lauren ____________ (never / live) in a big house, so she loves her flat.",
+                        answers: ["has never lived", "'s never lived"],
+                        explanation: "Zustand, der bis heute anhält ('never') ➔ Present Perfect: has never lived."
+                    },
+                    {
+                        id: "g2_5", category: "tenses", type: "fill", topic: "Present Perfect vs. Simple Past",
+                        prompt: "____________ you ____________ (ever / experience) what it's like in a council estate?",
+                        answers: ["Have / experienced", "Have you experienced"],
+                        hint: "Schreibe die beiden Teile mit Schrägstrich, z.B.: Have / seen",
+                        explanation: "Frage nach Lebenserfahrung bis heute ('ever') ➔ Present Perfect: Have you ever experienced..."
+                    },
+                    {
+                        id: "g2_6", category: "tenses", type: "mc", topic: "Present Perfect vs. Simple Past",
+                        prompt: "Rishi's family got a lot of bad comments two weeks ago. Since then, he _______ anything.",
+                        options: ["didn't post", "hasn't posted", "doesn't post"],
+                        answer: "hasn't posted",
+                        explanation: "'Since then' (seitdem bis heute) verlangt das Present Perfect: hasn't posted."
+                    },
+                    // --- G3: Defining Relative Clauses & Contact Clauses (4 Aufgaben) ---
+                    {
+                        id: "g2_rel1", category: "relatives", type: "mc", topic: "Relative Clauses (G3)",
+                        prompt: "Contact clause? 'In our chat you'll meet some people [who/that] you can ask for advice.' – Darf man who/that weglassen?",
+                        options: [
+                            "Ja (Contact clause), weil 'you' das neue Subjekt ist",
+                            "Nein, weil 'people' eine Person ist",
+                            "Nein, weil es Subjekt im Relativsatz ist"
+                        ],
+                        answer: "Ja (Contact clause), weil 'you' das neue Subjekt ist",
+                        explanation: "Nach 'who/that' folgt direkt ein neues Subjekt ('you'). Damit ist das Relativpronomen Objekt und darf weggelassen werden!"
+                    },
+                    {
+                        id: "g2_rel2", category: "relatives", type: "mc", topic: "Relative Clauses (G3)",
+                        prompt: "Contact clause? 'There are a lot of project ideas _______ will make a change.' – Darf man which/that weglassen?",
+                        options: [
+                            "Nein, hier MUSS which/that stehen (Subjekt)",
+                            "Ja, man kann es einfach weglassen"
+                        ],
+                        answer: "Nein, hier MUSS which/that stehen (Subjekt)",
+                        explanation: "Nach der Lücke folgt direkt das Verb ('will make') ohne neues Subjekt ➔ which/that ist Subjekt und darf NICHT weggelassen werden!"
+                    },
+                    {
+                        id: "g2_rel3", category: "relatives", type: "mc", topic: "Relative Clauses (G3)",
+                        prompt: "Präposition im Relativsatz: 'Everyone wants to meet the other participants _______.'",
+                        options: [
+                            "who they're going to work with",
+                            "with who they're going to work",
+                            "with that they're going to work"
+                        ],
+                        answer: "who they're going to work with",
+                        explanation: "Bei 'who' und 'that' MUSS die Präposition ('with') hinter dem Verb am Satzende stehen!"
+                    },
+                    {
+                        id: "g2_rel4", category: "relatives", type: "fill", topic: "Relative Clauses (G3)",
+                        prompt: "Ergänze das Relativpronomen (oder schreibe '-' für Contact clause): Ollie gave an update ____________ they were all very happy about.",
+                        answers: ["which", "that", "-"],
+                        hint: "Tipp: Hier sind which, that ODER - (Contact clause) richtig!",
+                        explanation: "Nach der Lücke steht ein neues Subjekt ('they'), also ist es ein Objekt-Relativsatz: 'which', 'that' oder weglassen ('-') sind alle richtig!"
+                    },
+                    // --- G1: Modals & Substitutes (2 Aufgaben) ---
+                    {
+                        id: "g2_7", category: "modals", type: "fill", topic: "Modals & Substitutes (G1)",
+                        prompt: "Forme um (Simple Past / ability): Ollie's group ____________ (can't) choose a group leader.",
+                        answers: ["wasn't able to", "was not able to"],
+                        explanation: "'Ollie's group' ist Einzahl (it) + Unfähigkeit in der Vergangenheit ➔ wasn't able to."
+                    },
+                    {
+                        id: "g2_8", category: "modals", type: "fill", topic: "Modals & Substitutes (G1)",
+                        prompt: "Forme um (Simple Past / needn't): We ____________ (needn't) be in bed before 9:30 p.m.",
+                        answers: ["didn't have to", "did not have to"],
+                        explanation: "Keine Notwendigkeit ('needn't') im Simple Past ➔ didn't have to."
+                    }
+                ]
+            },
+            3: {
+                description: "<strong>Stufe 3 (Profi):</strong> Verbinde zwei Hauptsätze zu einem notwendigen Relativsatz (auch mit Präposition), finde knifflige Fehler und beherrsche alle Zeitformen.",
+                tasks: [
+                    // --- G2: Present Perfect vs. Simple Past (6 Aufgaben) ---
+                    {
+                        id: "g3_1", category: "tenses", type: "mc", topic: "Present Perfect vs. Simple Past",
+                        prompt: "Welcher Satz ist grammatikalisch RICHTIG?",
+                        options: [
+                            "I have been in Wales two months ago.",
+                            "I was in Wales recently – about two months ago.",
+                            "I was in Wales since last summer."
+                        ],
+                        answer: "I was in Wales recently – about two months ago.",
+                        explanation: "Mit 'two months ago' muss das Simple Past ('was') stehen. 'since last summer' bräuchte das Present Perfect ('have been')."
+                    },
+                    {
+                        id: "g3_2", category: "tenses", type: "fill", topic: "Present Perfect vs. Simple Past",
+                        prompt: "A: 'Where is your bike?' – B: 'Someone ____________ (steal) it! I can't ride home now.'",
+                        answers: ["has stolen", "'s stolen"],
+                        explanation: "Das Fahrrad ist jetzt weg (deutliche Auswirkung in der Gegenwart!), wann genau es gestohlen wurde, weiß man nicht ➔ Present Perfect: has stolen."
+                    },
+                    {
+                        id: "g3_3", category: "tenses", type: "fill", topic: "Present Perfect vs. Simple Past",
+                        prompt: "When Rishi ____________ (arrive) at the workshop, Lauren was already there.",
+                        answers: ["arrived"],
+                        explanation: "Abgeschlossene Handlung in einem 'when'-Satz ➔ Simple Past: arrived."
+                    },
+                    {
+                        id: "g3_4", category: "tenses", type: "fill", topic: "Present Perfect vs. Simple Past",
+                        prompt: "Übersetze das Verb: Wir haben gestern einen großen Fortschritt erreicht. ➔ We ____________ (achieve) a big improvement yesterday.",
+                        answers: ["achieved"],
+                        explanation: "Im Deutschen steht Perfekt ('haben erreicht'), aber wegen 'yesterday' steht im Englischen zwingend Simple Past: achieved."
+                    },
+                    {
+                        id: "g3_5", category: "tenses", type: "fill", topic: "Present Perfect vs. Simple Past",
+                        prompt: "So far, the participants ____________ (not / have) any big arguments today.",
+                        answers: ["haven't had", "have not had"],
+                        explanation: "'So far' (bisher) und 'today' (der Tag läuft noch) ➔ Present Perfect: haven't had."
+                    },
+                    {
+                        id: "g3_6", category: "tenses", type: "fill", topic: "Present Perfect vs. Simple Past",
+                        prompt: "My grandparents were poor, so they ____________ (never / can / afford) a holiday when they were young.",
+                        answers: ["were never able to afford", "could never afford"],
+                        explanation: "Abgeschlossener Zeitraum in der Vergangenheit ('when they were young') ➔ Simple Past: were never able to afford."
+                    },
+                    // --- G3: Defining Relative Clauses (4 Aufgaben) ---
+                    {
+                        id: "g3_rel1", category: "relatives", type: "fill", topic: "Relative Clauses (G3)",
+                        prompt: "Verbinde beide Sätze zu EINEM Satz (ohne Komma!): The participants are listening to the ideas. Ollie is telling them about the ideas.",
+                        answers: [
+                            "The participants are listening to the ideas that Ollie is telling them about.",
+                            "The participants are listening to the ideas which Ollie is telling them about.",
+                            "The participants are listening to the ideas Ollie is telling them about.",
+                            "The participants are listening to the ideas about which Ollie is telling them.",
+                            "The participants are listening to the ideas that Ollie is telling them about",
+                            "The participants are listening to the ideas which Ollie is telling them about",
+                            "The participants are listening to the ideas Ollie is telling them about"
+                        ],
+                        explanation: "Buchbeispiel S. 170: 'The participants are listening to the ideas (that/which) Ollie is telling them about.' – 'the ideas' am Ende fällt weg!"
+                    },
+                    {
+                        id: "g3_rel2", category: "relatives", type: "fill", topic: "Relative Clauses (G3)",
+                        prompt: "Verbinde mit 'whose': That is the girl. Her brother has autism.",
+                        answers: [
+                            "That is the girl whose brother has autism.",
+                            "That's the girl whose brother has autism.",
+                            "That is the girl whose brother has autism",
+                            "That's the girl whose brother has autism"
+                        ],
+                        explanation: "'Her brother' wird durch 'whose brother' ersetzt: That is the girl whose brother has autism."
+                    },
+                    {
+                        id: "g3_rel3", category: "relatives", type: "mc", topic: "Relative Clauses (G3)",
+                        prompt: "Welcher dieser Sätze hat einen KOMMA- oder PRÄPOSITIONS-FEHLER?",
+                        options: [
+                            "The boy who I talked to is from Manchester.",
+                            "The boy, who I talked to, is from Manchester.",
+                            "The boy I talked to is from Manchester."
+                        ],
+                        answer: "The boy, who I talked to, is from Manchester.",
+                        explanation: "Bei notwendigen Relativsätzen (defining relative clauses) stehen im Englischen NIEMALS Kommas!"
+                    },
+                    {
+                        id: "g3_rel4", category: "relatives", type: "fill", topic: "Relative Clauses (G3)",
+                        prompt: "Verbinde zu einer Contact Clause (ohne Relativpronomen!): Here is the card game. Ollie brought the card game to the workshop.",
+                        answers: [
+                            "Here is the card game Ollie brought to the workshop.",
+                            "Here's the card game Ollie brought to the workshop.",
+                            "Here is the card game Ollie brought to the workshop",
+                            "Here's the card game Ollie brought to the workshop"
+                        ],
+                        explanation: "Da 'Ollie' das Subjekt im Relativsatz ist, lassen wir 'which/that' weg: Here is the card game Ollie brought to the workshop."
+                    },
+                    // --- G1: Modals & Substitutes (2 Aufgaben) ---
+                    {
+                        id: "g3_7", category: "modals", type: "fill", topic: "Modals & Substitutes (G1)",
+                        prompt: "Ergänze die Ersatzform (Simple Present): I don't understand why we ____________ (mustn't) choose our own groups.",
+                        answers: ["aren't allowed to", "are not allowed to"],
+                        explanation: "Buch-Beispiel (S. 168): Nach 'why' verwendet man statt 'mustn't' die Ersatzform: aren't allowed to."
+                    },
+                    {
+                        id: "g3_8", category: "modals", type: "fill", topic: "Modals & Substitutes (G1)",
+                        prompt: "Ergänze die Ersatzform (Simple Present): Rishi doesn't understand why he ____________ (must) be at the workshop.",
+                        answers: ["has to"],
+                        explanation: "Buch-Beispiel (S. 168): 3. Person Singular ('he') + Notwendigkeit im Simple Present ➔ has to."
+                    }
+                ]
+            }
+        };
+
+        // =========================================================================
+        // 3. PROBEKLASSENARBEIT (48 PUNKTE GESAMT – ALLE 5 TEILE A BIS E)
+        // =========================================================================
+        const MOCK_EXAM = [
+            {
+                partTitle: "Part A: Vocabulary – Station 1 & 2 (12 Punkte)",
+                partDesc: "Setze die passenden Vokabeln aus Station 1 oder 2 ein oder übersetze sie. (Je 1 Punkt)",
+                items: [
+                    {
+                        id: "ex_a1", points: 1, type: "fill",
+                        prompt: "1. Students aren't allowed to use their phones during the workshop ____________ (Sitzungen/Stunden).",
+                        answers: ["sessions"],
+                        explanation: "Station 1: session (Plural: sessions) = Sitzung; Stunde."
+                    },
+                    {
+                        id: "ex_a2", points: 1, type: "fill",
+                        prompt: "2. Please ____________ (ausschalten) your mobile phones before we start!",
+                        answers: ["switch off"],
+                        explanation: "Station 1: to switch off = ausschalten."
+                    },
+                    {
+                        id: "ex_a3", points: 1, type: "fill",
+                        prompt: "3. It is sometimes hard to leave your ____________ (Komfortzone) and try something new.",
+                        answers: ["comfort zone"],
+                        explanation: "Station 1: comfort zone = Komfortzone."
+                    },
+                    {
+                        id: "ex_a4", points: 1, type: "fill",
+                        prompt: "4. Riding a bike is much more ____________ (umweltfreundlich) than driving a car.",
+                        answers: ["eco-friendly"],
+                        explanation: "Station 1: eco-friendly = umweltfreundlich."
+                    },
+                    {
+                        id: "ex_a5", points: 1, type: "fill",
+                        prompt: "5. Good friends always respect each other's ____________ (Grenzen / Abgrenzungen).",
+                        answers: ["boundaries"],
+                        explanation: "Station 1: boundary (Plural: boundaries) = Grenze; Abgrenzung."
+                    },
+                    {
+                        id: "ex_a6", points: 1, type: "fill",
+                        prompt: "6. Ollie is a young ____________ (Betreuer) who helps his brother with autism.",
+                        answers: ["carer"],
+                        explanation: "Station 2: carer = Betreuer/-in."
+                    },
+                    {
+                        id: "ex_a7", points: 1, type: "fill",
+                        prompt: "7. When you ____________ (sich treffen / rumhängen) with friends, you spend time together.",
+                        answers: ["hang out", "meet up"],
+                        explanation: "Station 2: to hang out (with) / to meet up = sich treffen."
+                    },
+                    {
+                        id: "ex_a8", points: 1, type: "fill",
+                        prompt: "8. A ____________ (Hochhaus) is a very tall building with many flats.",
+                        answers: ["tower block"],
+                        explanation: "Station 2: tower block = Hochhaus."
+                    },
+                    {
+                        id: "ex_a9", points: 1, type: "fill",
+                        prompt: "9. My parents couldn't ____________ (sich leisten) to buy a big house in London.",
+                        answers: ["afford"],
+                        explanation: "Station 2: to afford = sich leisten."
+                    },
+                    {
+                        id: "ex_a10", points: 1, type: "fill",
+                        prompt: "10. People in the ____________ (Oberschicht) often have a lot of wealth.",
+                        answers: ["upper class"],
+                        explanation: "Station 2: upper class = Oberschicht."
+                    },
+                    {
+                        id: "ex_a11", points: 1, type: "fill",
+                        prompt: "11. You shouldn't be ____________ (voreingenommen) against people from other neighbourhoods.",
+                        answers: ["prejudiced"],
+                        explanation: "Station 2: to be prejudiced against sb/sth = voreingenommen sein gegenüber."
+                    },
+                    {
+                        id: "ex_a12", points: 1, type: "fill",
+                        prompt: "12. Not every ____________ (Veränderung) in our town is an improvement.",
+                        answers: ["change"],
+                        explanation: "Station 2: change = Änderung; Veränderung."
+                    }
+                ]
+            },
+            {
+                partTitle: "Part B: Grammar – Modals & Substitute Forms G1 (8 Punkte)",
+                partDesc: "Ersetze die Modalverben durch die richtige Ersatzform (be allowed to, be able to, have to / didn't have to) in der angegebenen Zeitform. (Je 2 Punkte)",
+                items: [
+                    {
+                        id: "ex_b1", points: 2, type: "fill",
+                        prompt: "1. (Simple Past – mustn't): At last year's workshop, we ________________________ go out after 10 p.m.",
+                        answers: ["weren't allowed to", "were not allowed to"],
+                        explanation: "Verbot ('mustn't') im Simple Past mit 'we' ➔ weren't allowed to."
+                    },
+                    {
+                        id: "ex_b2", points: 2, type: "fill",
+                        prompt: "2. (Simple Past – must): Jess ________________________ stop two participants from arguing yesterday.",
+                        answers: ["had to"],
+                        explanation: "Notwendigkeit ('must') im Simple Past ➔ had to."
+                    },
+                    {
+                        id: "ex_b3", points: 2, type: "fill",
+                        prompt: "3. (Simple Past – can't): One group ________________________ finish their poster on time.",
+                        answers: ["wasn't able to", "was not able to"],
+                        explanation: "Unfähigkeit ('can't') im Simple Past mit 'one group' (Einzahl) ➔ wasn't able to."
+                    },
+                    {
+                        id: "ex_b4", points: 2, type: "fill",
+                        prompt: "4. (Simple Present – needn't): Jess ________________________ help the groups today because they already have lots of ideas.",
+                        answers: ["doesn't have to", "does not have to"],
+                        explanation: "Keine Notwendigkeit ('needn't') im Simple Present mit 'Jess' (3. Pers. Sg.) ➔ doesn't have to."
+                    }
+                ]
+            },
+            {
+                partTitle: "Part C: Grammar – Present Perfect vs. Simple Past G2 (14 Punkte)",
+                partDesc: "Setze die Verben in Klammern im Simple Past oder Present Perfect ein. Achte auf Signalwörter und den Zusammenhang! (Je 2 Punkte)",
+                items: [
+                    {
+                        id: "ex_c1", points: 2, type: "fill",
+                        prompt: "1. Last weekend, Beca and Rishi ________________________ (attend) a workshop in London.",
+                        answers: ["attended"],
+                        explanation: "'Last weekend' ist ein abgeschlossener Zeitpunkt in der Vergangenheit ➔ Simple Past: attended."
+                    },
+                    {
+                        id: "ex_c2", points: 2, type: "fill",
+                        prompt: "2. Look! Lauren ________________________ (just / write) a great song for the final presentation!",
+                        answers: ["has just written", "'s just written"],
+                        explanation: "'just' + Auswirkung in der Gegenwart ('Look!') ➔ Present Perfect: has just written."
+                    },
+                    {
+                        id: "ex_c3", points: 2, type: "fill",
+                        prompt: "3. Ollie ________________________ (never / be) to a workshop before this weekend.",
+                        answers: ["has never been", "'s never been"],
+                        explanation: "'never' (Erfahrung bis heute) ➔ Present Perfect: has never been."
+                    },
+                    {
+                        id: "ex_c4", points: 2, type: "fill",
+                        prompt: "4. When Lauren ________________________ (be) a baby, her mums moved to North Kensington.",
+                        answers: ["was"],
+                        explanation: "Im 'when'-Satz über die Vergangenheit steht das Simple Past ➔ was."
+                    },
+                    {
+                        id: "ex_c5", points: 2, type: "fill",
+                        prompt: "5. We ________________________ (not / finish) our group project yet, so we need ten more minutes.",
+                        answers: ["haven't finished", "have not finished"],
+                        explanation: "'(not) yet' + Auswirkung auf jetzt ('so we need ten more minutes') ➔ Present Perfect: haven't finished."
+                    },
+                    {
+                        id: "ex_c6", points: 2, type: "fill",
+                        prompt: "6. Two years ago, my family ________________________ (move) from a rural area to Manchester.",
+                        answers: ["moved"],
+                        explanation: "'Two years ago' ist vorbei ➔ Simple Past: moved."
+                    },
+                    {
+                        id: "ex_c7", points: 2, type: "fill",
+                        prompt: "7. ________________________ you ________________________ (see) the new film club poster yesterday?",
+                        answers: ["Did / see", "Did you see"],
+                        hint: "Tipp: Schreibe z.B. 'Did / see'",
+                        explanation: "Frage nach einem abgeschlossenen Zeitpunkt ('yesterday') ➔ Simple Past: Did you see."
+                    }
+                ]
+            },
+            {
+                partTitle: "Part D: Grammar – Defining Relative Clauses & Contact Clauses G3 (10 Punkte)",
+                partDesc: "Ergänze das passende Relativpronomen (who, which, that, whose) oder verbinde die Sätze (keine Kommas!). (Je 2 Punkte)",
+                items: [
+                    {
+                        id: "ex_d_rel1", points: 2, type: "fill",
+                        prompt: "1. Ergänze who / which / whose: Ollie is the boy ________________________ workshop idea won the first prize.",
+                        answers: ["whose"],
+                        explanation: "'whose' (dessen) drückt Besitz/Zugehörigkeit aus ('dessen Workshop-Idee')."
+                    },
+                    {
+                        id: "ex_d_rel2", points: 2, type: "fill",
+                        prompt: "2. Ergänze who / which / whose: Jess is the project manager ________________________ is leading the weekend workshop.",
+                        answers: ["who", "that"],
+                        explanation: "'the project manager' ist eine Person und Subjekt im Relativsatz ➔ who (oder that)."
+                    },
+                    {
+                        id: "ex_d_rel3", points: 2, type: "fill",
+                        prompt: "3. Contact clause? Schreibe 'ja' oder 'nein': Darf man das Relativpronomen in 'In our chat you'll meet some people [who/that] you can ask for advice' weglassen?",
+                        answers: ["ja", "yes"],
+                        explanation: "Ja! Weil 'you' direkt nach dem Pronomen das neue Subjekt ist, ist [who/that] Objekt und darf weggelassen werden."
+                    },
+                    {
+                        id: "ex_d_rel4", points: 2, type: "fill",
+                        prompt: "4. Verbinde zu EINEM Relativsatz (ohne Komma!): My presentation is about a project. It will make my neighbourhood more colourful.",
+                        answers: [
+                            "My presentation is about a project which will make my neighbourhood more colourful.",
+                            "My presentation is about a project that will make my neighbourhood more colourful.",
+                            "My presentation is about a project which will make my neighbourhood more colourful",
+                            "My presentation is about a project that will make my neighbourhood more colourful"
+                        ],
+                        explanation: "'It' (Sache, Subjekt) wird durch 'which' oder 'that' ersetzt – ohne Komma!"
+                    },
+                    {
+                        id: "ex_d_rel5", points: 2, type: "fill",
+                        prompt: "5. Verbinde mit Präposition am Ende: Everyone wants to meet the other participants. They are going to work with them.",
+                        answers: [
+                            "Everyone wants to meet the other participants who they are going to work with.",
+                            "Everyone wants to meet the other participants that they are going to work with.",
+                            "Everyone wants to meet the other participants they are going to work with.",
+                            "Everyone wants to meet the other participants who they're going to work with.",
+                            "Everyone wants to meet the other participants that they're going to work with.",
+                            "Everyone wants to meet the other participants they're going to work with.",
+                            "Everyone wants to meet the other participants who they are going to work with",
+                            "Everyone wants to meet the other participants that they are going to work with",
+                            "Everyone wants to meet the other participants they are going to work with"
+                        ],
+                        explanation: "Buchbeispiel S. 170: 'Everyone wants to meet the other participants (who/that) they're going to work with.' ('them' fällt weg!)."
+                    }
+                ]
+            },
+            {
+                partTitle: "Part E: Mediation / Translation (4 Punkte)",
+                partDesc: "Übersetze die folgenden zwei Sätze ins Englische. Achte genau auf Zeitform und Relativsatz! (Je 2 Punkte)",
+                items: [
+                    {
+                        id: "ex_e1", points: 2, type: "fill",
+                        prompt: "1. Ich habe gestern an einem Workshop teilgenommen. (to take part in)",
+                        answers: [
+                            "I took part in a workshop yesterday.",
+                            "I took part in a workshop yesterday"
+                        ],
+                        explanation: "Wegen 'gestern' (yesterday) steht im Englischen das Simple Past: I took part in a workshop yesterday."
+                    },
+                    {
+                        id: "ex_e2", points: 2, type: "fill",
+                        prompt: "2. Wir mussten gestern nicht früh ins Bett gehen. (to go to bed early)",
+                        answers: [
+                            "We didn't have to go to bed early yesterday.",
+                            "We did not have to go to bed early yesterday.",
+                            "Yesterday we didn't have to go to bed early.",
+                            "We didn't have to go to bed early yesterday"
+                        ],
+                        explanation: "'mussten nicht' (keine Notwendigkeit in der Vergangenheit) ➔ didn't have to: We didn't have to go to bed early yesterday."
+                    }
+                ]
+            }
+        ];
+
+        // =========================================================================
+        // 4. GLOBALER ZUSTAND & NAVIGATION
+        // =========================================================================
+        let solvedTasksCount = 0;
+
+        function updateGlobalStats() {
+            solvedTasksCount++;
+            document.getElementById("global-stats").textContent = `${solvedTasksCount} Aufgaben gelöst`;
+        }
+
+        function switchTab(tabId) {
+            // Alle Sektionen ausblenden
+            document.querySelectorAll(".tab-section").forEach(sec => sec.classList.add("hidden"));
+            // Ziel-Sektion einblenden
+            document.getElementById(`section-${tabId}`).classList.remove("hidden");
+
+            // Nav-Buttons aktualisieren
+            document.querySelectorAll(".nav-btn").forEach(btn => {
+                btn.classList.remove("bg-white", "text-teal-900", "shadow-sm");
+                btn.classList.add("text-white", "hover:bg-white/15");
+            });
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            activeBtn.classList.remove("text-white", "hover:bg-white/15");
+            activeBtn.classList.add("bg-white", "text-teal-900", "shadow-sm");
+        }
+
+        // =========================================================================
+        // 5. BEREICH 1: ZEITSTRAHL & MINI-CHECK
+        // =========================================================================
+        function showTimelineTip(type) {
+            const box = document.getElementById("timeline-explanation");
+            box.classList.remove("hidden");
+            if (type === "past") {
+                box.innerHTML = `<strong class="text-sky-800">Simple Past:</strong> Der Umzug nach North Kensington fand zu einem bestimmten Zeitpunkt in der Vergangenheit statt (<em>when she was a baby</em>) und ist abgeschlossen.`;
+            } else {
+                box.innerHTML = `<strong class="text-emerald-800">Present Perfect:</strong> Laurens Erfahrung erstreckt sich von der Vergangenheit bis genau jetzt in die Gegenwart (<em>bis heute hat sie noch nie in einem großen Haus gewohnt</em>).`;
+            }
+        }
+
+        const QUICK_CHECKS = [
+            {
+                q: "1. (G2) 'I _______ my phone last week.' – Welche Form ist richtig?",
+                options: ["have lost", "lost"],
+                correct: "lost",
+                why: "'last week' ist vorbei ➔ Simple Past (lost)."
+            },
+            {
+                q: "2. (G2) 'Rishi _______ his phone! He can't call his parents now.'",
+                options: ["has lost", "lost"],
+                correct: "has lost",
+                why: "Das Ergebnis ist jetzt spürbar ('He can't call now') ➔ Present Perfect (has lost)."
+            },
+            {
+                q: "3. (G3) 'Ollie is the boy _______ project idea was the best.' – Welches Relativpronomen passt?",
+                options: ["who", "whose"],
+                correct: "whose",
+                why: "'whose' (dessen) drückt Zugehörigkeit aus ('dessen Projektidee')."
+            },
+            {
+                q: "4. (G3) Darf man in 'The people [who/that] you meet at the workshop are friendly' das Pronomen weglassen?",
+                options: ["Ja (Contact clause)", "Nein (Subjekt)"],
+                correct: "Ja (Contact clause)",
+                why: "Direkt nach [who/that] steht das neue Subjekt 'you' ➔ Objekt-Relativsatz (Contact clause)!"
+            }
+        ];
+
+        function initQuickCheck() {
+            const container = document.getElementById("quick-check-container");
+            container.innerHTML = QUICK_CHECKS.map((item, idx) => `
+                <div class="bg-white rounded-xl p-4 border border-teal-100 shadow-xs">
+                    <p class="font-semibold text-sm sm:text-base text-slate-800 mb-2.5">${item.q}</p>
+                    <div class="flex flex-wrap gap-2">
+                        ${item.options.map(opt => `
+                            <button onclick="answerQuickCheck(${idx}, '${opt.replace(/'/g, "\\'")}', this)"
+                                class="qc-btn-${idx} px-3.5 py-1.5 rounded-lg border border-slate-300 text-sm font-medium hover:bg-slate-50 transition">
+                                ${opt}
+                            </button>
+                        `).join("")}
+                    </div>
+                    <div id="qc-feedback-${idx}" class="hidden mt-2.5 text-xs sm:text-sm font-medium px-3 py-2 rounded-lg"></div>
+                </div>
+            `).join("");
+        }
+
+        function answerQuickCheck(idx, chosen, btnEl) {
+            const item = QUICK_CHECKS[idx];
+            const fb = document.getElementById(`qc-feedback-${idx}`);
+            const buttons = document.querySelectorAll(`.qc-btn-${idx}`);
+
+            buttons.forEach(b => {
+                b.classList.remove("bg-emerald-600", "text-white", "border-emerald-600", "bg-rose-600", "border-rose-600");
+            });
+
+            fb.classList.remove("hidden", "bg-emerald-50", "text-emerald-900", "bg-rose-50", "text-rose-900");
+
+            if (chosen === item.correct) {
+                btnEl.classList.add("bg-emerald-600", "text-white", "border-emerald-600");
+                fb.classList.add("bg-emerald-50", "text-emerald-900");
+                fb.innerHTML = `✅ Richtig! ${item.why}`;
+                updateGlobalStats();
+            } else {
+                btnEl.classList.add("bg-rose-600", "text-white", "border-rose-600");
+                fb.classList.add("bg-rose-50", "text-rose-900");
+                fb.innerHTML = `❌ Nicht ganz. ${item.why}`;
+            }
+        }
+
+        // =========================================================================
+        // 7. BEREICH 3: GRAMMATIK-TRAINING (3 STUFEN + THEMENFILTER)
+        // =========================================================================
+        let currentGrammarLevel = 1;
+        let currentGrammarTopicFilter = "all";
+
+        function setGrammarLevel(lvl) {
+            currentGrammarLevel = lvl;
+            [1, 2, 3].forEach(n => {
+                const btn = document.getElementById(`lvl-btn-${n}`);
+                if (n === lvl) {
+                    btn.classList.remove("bg-slate-100", "text-slate-700");
+                    btn.classList.add("bg-emerald-600", "text-white", "shadow-sm");
+                } else {
+                    btn.classList.remove("bg-emerald-600", "text-white", "shadow-sm");
+                    btn.classList.add("bg-slate-100", "text-slate-700");
+                }
+            });
+
+            const levelObj = GRAMMAR_LEVELS[lvl];
+            document.getElementById("level-description").innerHTML = levelObj.description;
+            document.getElementById("grammar-level-summary").textContent = "";
+            renderGrammarTasks();
+        }
+
+        function setGrammarTopicFilter(topic) {
+            currentGrammarTopicFilter = topic;
+            document.querySelectorAll(".gtopic-btn").forEach(btn => {
+                btn.classList.remove("bg-teal-700", "text-white");
+                btn.classList.add("bg-slate-100", "text-slate-700");
+            });
+            const active = document.getElementById(`gtopic-${topic}`);
+            active.classList.remove("bg-slate-100", "text-slate-700");
+            active.classList.add("bg-teal-700", "text-white");
+            document.getElementById("grammar-level-summary").textContent = "";
+            renderGrammarTasks();
+        }
+
+        function getFilteredGrammarTasks() {
+            const allTasks = GRAMMAR_LEVELS[currentGrammarLevel].tasks;
+            if (currentGrammarTopicFilter === "all") return allTasks;
+            return allTasks.filter(t => t.category === currentGrammarTopicFilter);
+        }
+
+        function renderGrammarTasks() {
+            const tasks = getFilteredGrammarTasks();
+            const container = document.getElementById("grammar-tasks-container");
+
+            container.innerHTML = tasks.map((t, idx) => {
+                let badgeColor = "bg-sky-100 text-sky-900";
+                if (t.category === "modals") badgeColor = "bg-amber-100 text-amber-900";
+                if (t.category === "relatives") badgeColor = "bg-indigo-100 text-indigo-900";
+
+                return `
+                <div id="gtask-card-${t.id}" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 transition">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                        <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md ${badgeColor}">${t.topic}</span>
+                        <span class="text-xs text-slate-400 font-semibold">Aufgabe ${idx + 1} / ${tasks.length}</span>
+                    </div>
+
+                    <p class="text-base sm:text-lg font-medium text-slate-800 mb-3">${t.prompt}</p>
+                    ${t.hint ? `<p class="text-xs text-slate-500 mb-2 italic">${t.hint}</p>` : ""}
+
+                    ${t.type === "mc" ? `
+                        <div class="flex flex-wrap gap-2 mb-3">
+                            ${t.options.map(opt => `
+                                <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-teal-50 cursor-pointer text-sm font-medium">
+                                    <input type="radio" name="gtask_${t.id}" value="${opt.replace(/"/g, '&quot;')}" class="accent-teal-700">
+                                    <span>${opt}</span>
+                                </label>
+                            `).join("")}
+                        </div>
+                    ` : `
+                        <div class="flex flex-col sm:flex-row gap-2 mb-3">
+                            <input type="text" id="gtask-input-${t.id}" placeholder="Deine Lösung..."
+                                class="w-full sm:w-[32rem] max-w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm sm:text-base focus:outline-none focus:border-teal-600">
+                        </div>
+                    `}
+
+                    <button onclick="checkSingleGrammarTask('${t.id}')"
+                        class="px-4 py-1.5 rounded-lg bg-slate-800 text-white text-xs sm:text-sm font-semibold hover:bg-slate-900 transition">
+                        Prüfen
+                    </button>
+
+                    <div id="gtask-fb-${t.id}" class="hidden mt-3 p-3 rounded-xl text-sm"></div>
+                </div>
+            `;
+            }).join("");
+        }
+
+        function normalizeAnswer(str) {
+            return str.trim().replace(/\s+/g, " ").replace(/’/g, "'").toLowerCase();
+        }
+
+        function checkSingleGrammarTask(taskId) {
+            const tasks = GRAMMAR_LEVELS[currentGrammarLevel].tasks;
+            const task = tasks.find(t => t.id === taskId);
+            const fb = document.getElementById(`gtask-fb-${taskId}`);
+            const card = document.getElementById(`gtask-card-${taskId}`);
+
+            fb.classList.remove("hidden", "bg-emerald-50", "text-emerald-950", "border", "border-emerald-200", "bg-rose-50", "text-rose-950", "border-rose-200");
+            card.classList.remove("border-emerald-400", "border-rose-400");
+
+            let isCorrect = false;
+            if (task.type === "mc") {
+                const selected = document.querySelector(`input[name="gtask_${taskId}"]:checked`);
+                if (selected && selected.value === task.answer) isCorrect = true;
+            } else {
+                const userVal = normalizeAnswer(document.getElementById(`gtask-input-${taskId}`).value);
+                if (userVal && task.answers.some(ans => normalizeAnswer(ans) === userVal)) {
+                    isCorrect = true;
+                }
+            }
+
+            if (isCorrect) {
+                card.classList.add("border-emerald-400");
+                fb.classList.add("bg-emerald-50", "text-emerald-950", "border", "border-emerald-200");
+                fb.innerHTML = `<strong>✅ Richtig!</strong> ${task.explanation}`;
+                updateGlobalStats();
+            } else {
+                card.classList.add("border-rose-400");
+                fb.classList.add("bg-rose-50", "text-rose-950", "border", "border-rose-200");
+                const correctDisplay = task.type === "mc" ? task.answer : task.answers[0];
+                fb.innerHTML = `<strong>❌ Nicht ganz.</strong> Richtige Lösung: <strong class="underline">${correctDisplay}</strong><br><span class="text-xs sm:text-sm mt-1 inline-block">${task.explanation}</span>`;
+            }
+            return isCorrect;
+        }
+
+        function checkAllGrammarTasks() {
+            const tasks = getFilteredGrammarTasks();
+            let rightCount = 0;
+            tasks.forEach(t => {
+                if (checkSingleGrammarTask(t.id)) rightCount++;
+            });
+            document.getElementById("grammar-level-summary").textContent =
+                `Stufe ${currentGrammarLevel} Ergebnis: ${rightCount} von ${tasks.length} Punkten`;
+        }
+
+        function resetGrammarLevel() {
+            document.getElementById("grammar-level-summary").textContent = "";
+            renderGrammarTasks();
+        }
+
+        // =========================================================================
+        // 8. BEREICH 4: PROBEKLASSENARBEIT MIT NOTENBERECHNUNG
+        // =========================================================================
+        function renderMockExam() {
+            const container = document.getElementById("mock-exam-container");
+            container.innerHTML = MOCK_EXAM.map((part, pIdx) => `
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+                    <div class="border-b border-slate-100 pb-3 mb-4">
+                        <h3 class="text-lg sm:text-xl font-bold text-teal-900">${part.partTitle}</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-0.5">${part.partDesc}</p>
+                    </div>
+                    <div class="space-y-4">
+                        ${part.items.map(item => `
+                            <div id="exam-item-${item.id}" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                                <div class="flex items-start justify-between gap-2 mb-2">
+                                    <label for="input-${item.id}" class="text-sm sm:text-base font-medium text-slate-800">${item.prompt}</label>
+                                    <span class="text-xs font-bold text-slate-500 bg-white px-2 py-0.5 rounded border border-slate-200 shrink-0">${item.points} P.</span>
+                                </div>
+                                ${item.hint ? `<div class="text-xs text-slate-500 italic mb-1.5">${item.hint}</div>` : ""}
+                                <input type="text" id="input-${item.id}" placeholder="Antwort eintragen..."
+                                    class="w-full sm:w-[32rem] max-w-full px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-sm focus:outline-none focus:border-teal-600">
+                                <div id="exam-fb-${item.id}" class="hidden mt-2.5 p-2.5 rounded-lg text-xs sm:text-sm"></div>
+                            </div>
+                        `).join("")}
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function calculateGermanGrade(percent) {
+            if (percent >= 92) return { grade: "1", title: "Note 1 (Sehr gut) – Hervorragend!", color: "text-emerald-600", msg: "Du beherrschst sowohl die Vokabeln aus Station 1 & 2 als auch Present Perfect vs. Simple Past, Defining Relative Clauses (inkl. Contact clauses) und die Ersatzformen der Modalverben sicher. Du bist bestens für die Klassenarbeit vorbereitet!" };
+            if (percent >= 81) return { grade: "2", title: "Note 2 (Gut) – Starke Leistung!", color: "text-teal-600", msg: "Das sitzt schon richtig gut! Schau dir noch kurz die rot markierten Kleinigkeiten an, dann ist sogar die 1 drin." };
+            if (percent >= 67) return { grade: "3", title: "Note 3 (Befriedigend) – Solide Basis!", color: "text-sky-600", msg: "Du hast schon viele Punkte geholt. Wiederhole gezielt die Fehlerstellen (z. B. Signalwörter oder Ersatzformen im Simple Past), um dich noch weiter zu verbessern." };
+            if (percent >= 50) return { grade: "4", title: "Note 4 (Ausreichend) – Bestanden, aber noch Luft nach oben!", color: "text-amber-600", msg: "Knapp bestanden! Geh noch einmal den Grammatik-Spickzettel durch und übe die Vokabeln mit den Karteikarten." };
+            if (percent >= 30) return { grade: "5", title: "Note 5 (Mangelhaft) – Noch etwas Training nötig!", color: "text-orange-600", msg: "Kein Problem – dafür ist diese Probearbeit da! Schau dir jede Musterlösung unten genau an und starte danach einen neuen Durchgang." };
+            return { grade: "6", title: "Note 6 (Ungenügend) – Übung macht den Meister!", color: "text-rose-600", msg: "Starte am besten noch einmal bei Bereich 1 (Grammatik-Spickzettel) und Bereich 2 (Vokabel-Karteikarten), bevor du die Arbeit wiederholst." };
+        }
+
+        function gradeMockExam() {
+            let earnedPoints = 0;
+            let totalPoints = 0;
+
+            MOCK_EXAM.forEach(part => {
+                part.items.forEach(item => {
+                    totalPoints += item.points;
+                    const inputEl = document.getElementById(`input-${item.id}`);
+                    const fbEl = document.getElementById(`exam-fb-${item.id}`);
+                    const boxEl = document.getElementById(`exam-item-${item.id}`);
+
+                    const userVal = normalizeAnswer(inputEl.value);
+                    const isCorrect = userVal !== "" && item.answers.some(ans => normalizeAnswer(ans) === userVal);
+
+                    fbEl.classList.remove("hidden", "bg-emerald-100", "text-emerald-950", "bg-rose-100", "text-rose-950");
+                    boxEl.classList.remove("border-emerald-400", "bg-emerald-50/30", "border-rose-400", "bg-rose-50/30");
+
+                    if (isCorrect) {
+                        earnedPoints += item.points;
+                        boxEl.classList.add("border-emerald-400", "bg-emerald-50/30");
+                        fbEl.classList.add("bg-emerald-100", "text-emerald-950");
+                        fbEl.innerHTML = `✅ <strong>Richtig (+${item.points} P.)</strong> – ${item.explanation}`;
+                        updateGlobalStats();
+                    } else {
+                        boxEl.classList.add("border-rose-400", "bg-rose-50/30");
+                        fbEl.classList.add("bg-rose-100", "text-rose-950");
+                        fbEl.innerHTML = `❌ <strong>Falsch (0/${item.points} P.)</strong> – Musterlösung: <strong>${item.answers[0]}</strong><br><span class="opacity-90">${item.explanation}</span>`;
+                    }
+                });
+            });
+
+            const percent = Math.round((earnedPoints / totalPoints) * 100);
+            const result = calculateGermanGrade(percent);
+
+            const banner = document.getElementById("exam-result-banner");
+            banner.classList.remove("hidden");
+            document.getElementById("exam-feedback-title").textContent = result.title;
+            document.getElementById("exam-feedback-text").textContent = result.msg;
+            document.getElementById("exam-points-display").textContent = `${earnedPoints} / ${totalPoints}`;
+            document.getElementById("exam-percent-display").textContent = `${percent}%`;
+
+            const gradeEl = document.getElementById("exam-grade-display");
+            gradeEl.textContent = result.grade;
+            gradeEl.className = `text-5xl font-black mt-0.5 ${result.color}`;
+
+            // Sanft nach oben zum Zeugnis/Ergebnis scrollen
+            banner.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+
+        function resetMockExam() {
+            document.getElementById("exam-result-banner").classList.add("hidden");
+            renderMockExam();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // =========================================================================
+        // INITIALISIERUNG BEIM LADEN DER SEITE
+        // =========================================================================
+        window.addEventListener("DOMContentLoaded", () => {
+            initQuickCheck();
+            renderFlashcard();
+            renderGrammarTasks();
+            renderMockExam();
+        });
+    </script>
+</body>
+</html>
